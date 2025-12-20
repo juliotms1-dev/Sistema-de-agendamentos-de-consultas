@@ -21,15 +21,6 @@
       <div class="container">
         <a class="navbar-brand" href="#"><span class="text-primary">One</span>Health</a>
 
-        <form action="#">
-          <div class="input-group input-navbar">
-            <div class="input-group-prepend">
-              <span class="input-group-text" id="icon-addon1"><span class="mai-search"></span></span>
-            </div>
-            <input type="text" class="form-control" placeholder="Enter keyword.." aria-label="Username" aria-describedby="icon-addon1">
-          </div>
-        </form>
-
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupport" aria-controls="navbarSupport" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -37,7 +28,7 @@
         <div class="collapse navbar-collapse" id="navbarSupport">
           <ul class="navbar-nav ml-auto">
             <li class="nav-item active">
-              <a class="nav-link" href="index.html">Home</a>
+              <a class="nav-link" href="index.html">Home | Inicício</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="about.html">About Us</a>
@@ -81,7 +72,7 @@
     </div> <!-- .bg-light -->
   </div> <!-- .bg-light -->
 
-
+  
   <div class="page-section">
     <div class="container">
       <h1 class="text-center wow fadeInUp">Fazer uma marcação</h1>
@@ -99,8 +90,8 @@
             <input type="date" name="data" class="form-control">
           </div>
           <div class="col-12 col-sm-6 py-2 wow fadeInRight" data-wow-delay="300ms">
-            <select name="especialide" id="departement" class="custom-select" required>
-              <option value="general">Saúde Geral</option>
+            <select name="especialidade" id="departement" class="custom-select" required>
+              <option value="geral">Saúde Geral</option>
               <option value="cardiology">Cardiologia</option>
               <option value="dental">Dental</option>
               <option value="neurology">Neurologista</option>
