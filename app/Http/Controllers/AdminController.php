@@ -17,12 +17,15 @@ class AdminController extends Controller
         return view('admin/dashboard', compact('consultas'));
     }
 
+
+
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
         //
+        return view('admin/add-admin');
     }
 
     /**
