@@ -14,11 +14,14 @@ return new class extends Migration
         Schema::create('administradores', function (Blueprint $table) {
             $table->id();
             $table->string('nome');
-            $table->string('email')->unique();
+            $table->string('email');
             $table->string('telefone');
+            $table->string('senha');
             $table->string('morada');
             $table->timestamps();
         });
+
+        
     }
 
     /**

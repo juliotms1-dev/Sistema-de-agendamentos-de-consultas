@@ -1,10 +1,16 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AuthAdminController;
+use App\Http\Controllers\AuthDoctorController;
 use App\Http\Controllers\ConsultaController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\getDoctoresControlller;
 use Illuminate\Support\Facades\Route;
+
+Route::get('*', function () {
+    return view('404');
+});
 
 Route::get('/', function () {
     return view('home');
@@ -29,3 +35,15 @@ Route::resource('doctor', DoctorController::class);
 
 
 Route::resource('consultas', ConsultaController::class);
+
+// Rotas para autenticação 
+
+            // auth do admin
+
+Route::get('/login-admin', [AuthAdminController::class, 'index']);
+Route::post('login-admin',[AuthAdminController::class, 'login'])->name('login-admin');
+    
+        // auth do doctor
+
+Route::get('/login-doctor', [AuthDoctorController::class, 'index']);
+        
