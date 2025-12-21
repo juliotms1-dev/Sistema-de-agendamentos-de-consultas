@@ -9,9 +9,13 @@ class Doctor extends Model
     //
     protected $table = 'doctors';
     protected $fillable = [
-        'name',
+        'nome',
+        'foto',
+        'telefone',
         'email',
-        'password',
+        'senha',
+        'morada',
+        'especialidade',
     ];
 
   

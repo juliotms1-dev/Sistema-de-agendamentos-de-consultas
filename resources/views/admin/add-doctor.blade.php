@@ -109,14 +109,73 @@
                         @if(session('success')) 
 
                         <div class="alert alert-success">
-                            <p>{{session('succes')}}</p>
+                            <p>{{session('success')}}</p>
                         </div>
+                        
+                        @elseif(!empty(session('error')) or !session('error'))
 
-                        @endif
+                            <div class="alert alert-danger">
+                                <p>Erro no cadastro</p>
+                            </div>
+
+                            <h2>Oque pode ter acontecido ?</h2>
+
+            
+                    <div class="bd-heading sticky-xl-top align-self-start mt-5 mb-3 mt-xl-0 mb-xl-2">  </div> <div> <div class="bd-example-snippet bd-code-snippet"> 
+                            
+                          <div class="bd-example m-0 border-0"> 
+                        <div class="accordion" id="accordionExample">
+                        <div class="accordion-item">
+                    
+                        <h4 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                        Email ou telefone já existentes
+                        </button>
+                        </h4>
+
+                <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample" style="">
+              <div class="accordion-body">
+                Certifique-se que o<strong> email e nº de telefone sejam únicos</strong> , o sistema não permite cadastrar emails ou número de telefones iguais à outros usuários.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h4 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                Palvra-passe mal confirmada
+              </button>
+            </h4>
+            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample" style="">
+              <div class="accordion-body">
+                Certifique-se que a <strong> palavra-passe está igual.</strong> nos dois campos
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h4 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                Formulário com campos vazios
+              </button>
+            </h4>
+            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample" style="">
+              <div class="accordion-body">
+              Certifique-se que <strong> todos os campos do formulário.</strong> estão devidamente preenchidos e com os dados certos
+              </div>
+            </div>
+          </div>
+        </div>
+         </div>  
+        </div> 
+    </div>
+                <br>        
+                <h2>Tente novamente</h2>
+
+                @endif           
+                        
             
                         <div class="card shadow-lg border-0 rounded-lg mt-5">
                                     <div class="card-body">
-                                        <form action="{{ route('doctor.store') }}" method="POST"enctype="multipart/form-data">
+                                        <form action="{{ route('doctor.store') }}" method="POST" enctype="multipart/form-data">
                                             @csrf
                                             <div class="row mb-3">
                                                 <div class="col-md-6">
@@ -184,7 +243,7 @@
                                     
                                 </div>
                     </div>
-
+               
 </main> 
 
 </div>

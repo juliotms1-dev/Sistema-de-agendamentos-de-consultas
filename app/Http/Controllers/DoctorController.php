@@ -23,7 +23,7 @@ class DoctorController extends Controller
     public function create()
     {
         //
-        return view('admin/add-doctor');
+        return view('admin/add-doctor')->with('success','Preencha os dados do formulário e adicione um doctor ');
     }
 
     /**
@@ -60,22 +60,19 @@ class DoctorController extends Controller
         
         $doctor->save();
 
-        // $doctor = Doctor::create([
 
-        //     'nome'=> $validated['nome'],
-        //     'telefone'=> $validated['telefone'],
-        //     'email'=> $validated['email'],
-        //     'senha'=> Hash::make($validated['senha']),
-        //     'morada' => $validated['morada'],
-        //     'especialidade' => $validated['especialidade'],
-        //     'foto' => $validated['foto'],
-        // ]);
+        if(!$doctor) {
+            
+            return redirect()->back()
+            ->with('error','Erro ao cadastrar');
 
-        // if ($validated['email']==false) {
+        }
 
-        //     return response()->json(['ok'=> false, 'message' => 'Escolha um outro email']);
-        // }
-        
+            return redirect()->back()
+            ->with('success','Doctor adicionado com sucesso !');
+
+
+
 
 
     }
