@@ -146,16 +146,90 @@ Esta semana
 
             </td> 
 
-            <td>
-                <a href="" class="btn btn-info text-light"><i class=" fa fa-eye"></i></a>
-                <a href="" class="btn btn-primary text-light"><i class=" fa fa-pencil"></i></a>
-                <a href="" class="btn btn-danger text-light"><i class=" fa fa-trash-alt"></i></a>
+            <td style="display:flex">
+
+      <button type="button" class="btn btn-info text-light" data-bs-toggle="modal" data-bs-target="#ver{{$dado->id}}">
+      <i class="fa fa-eye" style="color:aliceblue;"></i>
+      </button>
+
+      <button type="button" class="btn btn-info text-light" data-bs-toggle="modal" data-bs-target="#att">
+          <i class=" fa fa-pencil"></i>
+        </button>
+                
+            <form action="{{route('consultas.destroy', $dado->id)}}" method="post" >
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="btn btn-danger text-light"><i class="fa fa-trash-alt"></i></button>
+        </form>
+                
 
 
             </td> 
         </tr>
 
 </tr> 
+
+
+
+    
+<!-- The Modal -->
+<div class="modal" id="att">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">Att</h4>
+        <button type="button" class="btn-close btn btn-light flex-end" data-bs-dismiss="modal">&times;</button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <h1>Funcionalidade será adicionada em breve</h1>
+    </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Ok</button>
+      </div>
+
+    </div>
+  </div>
+</div> 
+
+
+    
+<!-- The Modal -->
+<div class="modal" id="ver{{$dado->id}}">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">{{$dado->nome}}</h4>
+        <button type="button" class="btn-close btn btn-light flex-end" data-bs-dismiss="modal">&times;</button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <h4>Descrição :</h4>
+        <p>{{$dado->descricao}}</p>
+        <hr>
+        <p>Adicionad em: {{$dado->created_at}}</p>
+        <a href="https://wa.me/{{$dado->telefone}}" class="btn btn-success text-light"><i class=" fab fa-whatsapp"></i></a>
+                <a href="mailto:{{$dado->email}}" class="btn btn-primary text-light"><i class=" fa fa-envelope-open"></i></a>
+                <a href="sms:+244{{$dado->telefone}}" class="btn btn-dark text-light"><i class=" fa fa-comment-sms"></i></a>
+      </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Ok</button>
+      </div>
+
+    </div>
+  </div>
+</div> 
+
 @endforeach
  </tbody> 
 </table> 
