@@ -28,9 +28,6 @@ class ConsultaController extends Controller
      */
     public function store(Request $request)
     {
-        //
-
-        // dd($request->all());
 
         $request->validate([
 
@@ -97,5 +94,8 @@ class ConsultaController extends Controller
     public function destroy(string $id)
     {
         //
+        $rede= Consultas::find($id);
+        return view('rede-social/edit', compact('rede'));
     }
 }
+
