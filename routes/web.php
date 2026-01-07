@@ -25,7 +25,7 @@ Route::get('/vizualizar', function () {
 //     return view('admin/dashboard');
 // });
 
-Route::get('/admin', [AdminController::class, 'index']);
+// Route::get('/admin', [AdminController::class, 'index']);
 
 Route::resource('admin', AdminController::class);
 

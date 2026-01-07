@@ -25,35 +25,38 @@ class AuthAdminController extends Controller
         
 $validated =  $request->validate([
     'telefone'=> 'required|max:9',
-    'senha'=> 'required|min:6'
+    'senha'=> 'required|min:6',
 ]);
 
 
 
-        // if(Auth::attempt($validated, $request->remember)) {
 
-           if ( 
-            
+        
+
             $user = DB::table('administradores')                
             ->where(
                 'telefone', $validated['telefone']
                 )
             ->where('senha', $validated['senha'])
-            ->first()
+            ->first();
+
             
-            ) {
-               $request->session()->regenerate();
-               $consultas = Consultas::all(); 
-               return view('admin/dashboard', compact('consultas'));
-           }
-        //    if ( $user = Administradores::where('telefone', $validated['telefone'])->first()) {
+           
+        //     if(Auth::attempt($validated)) {
+        
         //        $request->session()->regenerate();
         //        $consultas = Consultas::all(); 
-        //        return view('admin/dashboard', compact('consultas'));
+        //        return redirect()->intended('admin/dashboard', compact('consultas'));
+        
         //    }
-
-            // return response()->json(['message'=> 'Bem-Vindo '.auth()->$user()->name], 200 );
-        // }
+            if($user) {
+        
+            // $userSession = session(['id_usuario'=>$user->id]);
+               $consultas = Consultas::all(); 
+               return view('admin/dashboard', compact('consultas'));
+        
+           }
+        
 
 
         return redirect()->back();

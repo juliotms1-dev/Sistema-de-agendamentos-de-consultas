@@ -6,7 +6,7 @@
 <meta name="description" content="">
 <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
 <meta name="generator" content="Astro v5.9.2">
-<title>Redes sociais</title>
+<title>oneHealth | Consultas agendadas</title>
 <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/dashboard/">
 <script src="../assets/js/color-modes.js"></script>
 <link href="{{asset('css/bootstrap.min.css')}}" rel="stylesheet">
